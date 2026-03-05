@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "project": {
+      "title": "Project",
+      "description": "A portfolio project",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "image": { "type": "string" },
+        "link": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["title", "category", "image"]
+    },
+    "service": {
+      "title": "Service",
+      "description": "A service offered",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "icon": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["title", "description", "icon"]
+    },
+    "testimonial": {
+      "title": "Testimonial",
+      "description": "A client testimonial",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "content": { "type": "string" },
+        "avatar": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["name", "role", "content"]
+    },
+    "siteContent": {
+      "title": "Site Content",
+      "description": "Global text and settings",
+      "type": "object",
+      "properties": {
+        "heroTitle": { "type": "string" },
+        "heroSubtitle": { "type": "string" },
+        "aboutText": { "type": "string" },
+        "experienceYears": { "type": "number" },
+        "contactEmail": { "type": "string" },
+        "primaryColor": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": "project",
+      "description": "Portfolio projects"
+    },
+    "/services/{serviceId}": {
+      "schema": "service",
+      "description": "Offered services"
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": "testimonial",
+      "description": "Client testimonials"
+    },
+    "/siteContent/main": {
+      "schema": "siteContent",
+      "description": "Global site settings"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == "nicoqs900@gmail.com";
+    }
+
+    match /siteContent/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /projects/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /services/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /testimonials/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
